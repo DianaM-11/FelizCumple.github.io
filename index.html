@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Cumpleaños Amor 🎂</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#3a2c1e,#000);
+  color:#fff;
+}
+
+/* LOADER */
+#loader{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.bar{
+  width:90%;
+  max-width:400px;
+  height:18px;
+  background:rgba(255,255,255,.2);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#c9a36a,#f5deb3);
+}
+
+/* CAKE */
+#cakeSection{
+  display:none;
+  height:100vh;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.cake{
+  width:240px;
+  margin:20px 0;
+  animation:float 3s ease-in-out infinite;
+  cursor:pointer;
+  filter:drop-shadow(0 0 25px #c9a36a);
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-15px)}
+}
+
+/* MUSIC PAGE */
+#musicPage{
+  display:none; /* 🔥 OCULTA HASTA CLICK */
+  min-height:100vh;
+  padding:20px;
+}
+
+/* PLAYER */
+.player{
+  max-width:420px;
+  margin:auto;
+  background:linear-gradient(180deg,#5a4632,#1a1a1a);
+  padding:20px;
+  border-radius:20px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+}
+
+.cover{
+  width:100%;
+  border-radius:14px;
+}
+
+/* LETTER */
+.letter{
+  min-height:50px;
+  margin-bottom:4px;
+  text-align:center;
+  position:relative;
+}
+
+.letter span{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  opacity:0;
+  transition:opacity 1.5s ease;
+  width:90%;
+  line-height:1.6;
+}
+
+/* TITLES */
+.song-title{
+  font-weight:bold;
+  margin-top:4px;
+}
+
+.artist{
+  opacity:.8;
+  font-size:.9rem;
+}
+
+/* PROGRESS */
+.progress-container{
+  width:100%;
+  height:6px;
+  background:rgba(255,255,255,.2);
+  border-radius:10px;
+  margin-top:15px;
+  cursor:pointer;
+}
+
+.progress-music{
+  height:100%;
+  width:0%;
+  background:#c9a36a;
+  border-radius:10px;
+}
+
+/* TIME */
+.time{
+  display:flex;
+  justify-content:space-between;
+  font-size:.75rem;
+  opacity:.8;
+  margin-top:6px;
+}
+
+/* CONTROLS */
+.controls{
+  display:flex;
+  justify-content:center;
+  margin-top:12px;
+}
+
+.controls button{
+  background:none;
+  border:none;
+  color:white;
+  font-size:2.5rem;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <h2>🎂 Pastel cargando...</h2>
+  <div class="bar"><div class="progress" id="progress"></div></div>
+  <p id="percent">0%</p>
+</div>
+
+<!-- CAKE -->
+<div id="cakeSection">
+  <h1>Feliz cumpleaños amor 💕</h1>
+  <img src="cake.png" class="cake" id="cake">
+  <p>Toca el pastel 🎶</p>
+</div>
+
+<!-- MUSIC -->
+<div id="musicPage">
+  <div class="player">
+
+    <img src="cover.jpg" class="cover">
+
+    <!-- TEXTO TIPO SPOTIFY -->
+    <div class="letter">
+  <span data-time="6">Amor mío,</span>
+  <span data-time="14">desde que llegaste a mi vida,</span>
+  <span data-time="22">todo tuvo más sentido.</span>
+
+  <span data-time="32">Aunque hoy la distancia nos separe,</span>
+  <span data-time="42">mi corazón nunca se ha ido de tu lado.</span>
+
+  <span data-time="54">Eres mi pensamiento constante,</span>
+  <span data-time="62">mi calma en los días difíciles,</span>
+  <span data-time="70">y mi sonrisa sin darme cuenta.</span>
+
+  <span data-time="84">Amarte a distancia</span>
+  <span data-time="92">me enseñó que el amor verdadero</span>
+  <span data-time="102">no se mide en kilómetros,</span>
+  <span data-time="112">sino en lo que se siente.</span>
+
+  <span data-time="126">Te deseo lo mejor,</span>
+  <span data-time="136">porque mereces todo lo bonito</span>
+  <span data-time="146">que la vida pueda ofrecerte.</span>
+
+  <span data-time="160">Eres mi tesoro,</span>
+  <span data-time="170">lo más valioso que tengo,</span>
+  <span data-time="180">lo que cuido incluso en silencio.</span>
+
+  <span data-time="194">Aún sin tocarte,</span>
+  <span data-time="204">eres la dueña de mi vida,</span>
+  <span data-time="214">de mis pensamientos y de mis sueños.</span>
+
+  <span data-time="220">Gracias por existir,</span>
+  <span data-time="225">por elegirme incluso en la distancia.</span>
+
+  <span data-time="230">Feliz cumpleaños, amor.</span>
+  <span data-time="234">Te amo hoy, mañana y siempre 💛</span>
+</div>
+
+
+    <div class="song-title">Tu jardín con enanitos</div>
+    <div class="artist">Melendi</div>
+
+    <div class="progress-container" id="progressContainer">
+      <div class="progress-music" id="musicProgress"></div>
+    </div>
+
+    <div class="time">
+      <span id="currentTime">0:00</span>
+      <span id="duration">0:00</span>
+    </div>
+
+    <div class="controls">
+      <button id="playBtn">▶</button>
+    </div>
+
+    <audio id="audio" src="Melendi - Tu jardín con enanitos.mp3"></audio>
+  </div>
+</div>
+
+<script>
+const loader = document.getElementById("loader");
+const cakeSection = document.getElementById("cakeSection");
+const musicPage = document.getElementById("musicPage");
+
+let load = 0;
+const bar = document.getElementById("progress");
+const percent = document.getElementById("percent");
+
+/* LOADER */
+const interval = setInterval(()=>{
+  load += 5;
+  bar.style.width = load + "%";
+  percent.textContent = load + "%";
+  if(load >= 100){
+    clearInterval(interval);
+    loader.style.display = "none";
+    cakeSection.style.display = "flex";
+  }
+},150);
+
+/* CAKE CLICK */
+document.getElementById("cake").onclick = ()=>{
+  cakeSection.style.display = "none";
+  musicPage.style.display = "block";
+};
+
+/* AUDIO */
+const audio = document.getElementById("audio");
+const playBtn = document.getElementById("playBtn");
+const progressMusic = document.getElementById("musicProgress");
+const progressContainer = document.getElementById("progressContainer");
+const currentTimeEl = document.getElementById("currentTime");
+const durationEl = document.getElementById("duration");
+const lines = document.querySelectorAll(".letter span");
+
+let currentLine = -1;
+
+playBtn.onclick = ()=>{
+  if(audio.paused){
+    audio.play();
+    playBtn.textContent = "⏸";
+  }else{
+    audio.pause();
+    playBtn.textContent = "▶";
+  }
+};
+
+audio.onloadedmetadata = ()=>{
+  durationEl.textContent = formatTime(audio.duration);
+};
+
+audio.ontimeupdate = ()=>{
+  progressMusic.style.width = (audio.currentTime / audio.duration) * 100 + "%";
+  currentTimeEl.textContent = formatTime(audio.currentTime);
+
+  lines.forEach((line,index)=>{
+    const time = Number(line.dataset.time);
+    if(audio.currentTime >= time && currentLine !== index){
+      if(currentLine >= 0) lines[currentLine].style.opacity = 0;
+      line.style.opacity = 1;
+      currentLine = index;
+    }
+  });
+};
+
+progressContainer.onclick = e =>{
+  audio.currentTime = (e.offsetX / progressContainer.clientWidth) * audio.duration;
+};
+
+function formatTime(t){
+  const m = Math.floor(t / 60);
+  const s = Math.floor(t % 60).toString().padStart(2,"0");
+  return `${m}:${s}`;
+}
+</script>
+
+</body>
+</html>
